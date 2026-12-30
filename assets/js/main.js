@@ -3,20 +3,50 @@
    { name: 'Nome' } mostra o nome em texto;
    { name: 'Nome', logo: 'arquivo.png' } mostra o logo (use versão branca).
 ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------
+   CIRCULAÇÃO: edite esta lista (a mais recente primeiro).
+   foto: caminho da imagem em assets/img/circulacao/ (qualquer formato; aparece inteira e em preto e branco)
+   link: opcional, deixe '' se não houver
+------------------------------------------------------------------ */
+const CIRCULACAO = [
+  {
+    ano: '08/2026',
+    titulo: 'Oficina “Visualidade e Representação Racial: Introdução à Análise Visual de Imagens em Plataformas Digitais”',
+    meta: 'UMOJA, I Congresso Internacional sobre Desigualdades Raciais e Tecnologias Digitais',
+    texto: 'Oficina sobre como ler e analisar imagens que circulam nas plataformas digitais a partir da representação racial.',
+    foto: 'assets/img/circulacao/umoja.jpg',
+    link: '',
+  },
+  {
+    ano: '11/2026',
+    titulo: 'Mentoria em Publicidade e Propaganda',
+    meta: 'Feira de Profissões Ana Dias',
+    texto: 'Conversa com estudantes sobre a carreira em Publicidade e Propaganda.',
+    foto: 'assets/img/circulacao/feira-ana-dias.jpg',
+    link: '',
+  },
+];
+
 const BRANDS = [
   { name: 'Governo do Estado de São Paulo', logo: 'assets/img/logos/governo-sp.png' },
-  { name: 'Fundação Itaú' },
+  { name: 'Fundação Itaú', logo: 'assets/img/logos/fundacao-itau.png' },
   { name: 'CNPq', logo: 'assets/img/logos/cnpq.png' },
   { name: 'Datafolha', logo: 'assets/img/logos/datafolha.png' },
-  { name: 'Itaú Cultural' },
+  { name: 'Itaú Cultural', logo: 'assets/img/logos/itau-cultural.png' },
   { name: 'FAPESP', logo: 'assets/img/logos/fapesp.png' },
   { name: 'Governo Federal', logo: 'assets/img/logos/governo-federal.png' },
-  { name: 'CAPES' },
+  { name: 'CAPES', logo: 'assets/img/logos/capes.png' },
   { name: 'FLIP', logo: 'assets/img/logos/flip.png' },
   { name: 'Fundação Roberto Marinho', logo: 'assets/img/logos/fundacao-roberto-marinho.png' },
-  { name: 'Itaú Social' },
-  { name: 'USP', logo: 'assets/img/logos/usp.png' },
+  { name: 'Itaú Social', logo: 'assets/img/logos/itau-social.png' },
+  { name: 'USP', logo: 'assets/img/logos/usp-contorno.png' },
   { name: 'Instituto Butantan', logo: 'assets/img/logos/instituto-butantan.png' },
+  { name: 'Instituto Natura', logo: 'assets/img/logos/instituto-natura.png' },
+  { name: 'Instituto Unibanco', logo: 'assets/img/logos/instituto-unibanco.png' },
+  { name: 'Todos pela Educação', logo: 'assets/img/logos/todos-pela-educacao.png' },
+  { name: 'GIFE', logo: 'assets/img/logos/gife.png' },
+  { name: 'Fundação Telefônica Vivo', logo: 'assets/img/logos/fundacao-telefonica-vivo.png' },
+  { name: 'Fundação Lemann', logo: 'assets/img/logos/fundacao-lemann.png' },
 ];
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,7 +132,7 @@ if (!reduceMotion && words.length > 1) {
   const host = document.getElementById('brandsMosaic');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tile = b => `<div class="brand-tile" title="${esc(b.name)}">${b.logo ? `<img src="${b.logo}" alt="${esc(b.name)}" />` : esc(b.name)}</div>`;
-  [0, 4, 8].forEach((shift, row) => {
+  [0, 6, 12].forEach((shift, row) => {
     const list = BRANDS.slice(shift).concat(BRANDS.slice(0, shift));
     const html = list.map(tile).join('');
     host.insertAdjacentHTML('beforeend',
@@ -204,3 +234,51 @@ function copyEmail(email) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(done).catch(fallback); else fallback();
 }
   
+
+
+/* ---------- Prêmios: abrir e fechar a lista de projetos ---------- */
+const canHover = window.matchMedia('(hover: hover)').matches;
+document.querySelectorAll('.award-toggle').forEach(btn => {
+  if (canHover) btn.closest('.award-item').addEventListener('mouseleave', () => {
+    btn.setAttribute('aria-expanded', 'false');
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = true;
+  });
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
+  });
+});
+
+/* ---------- Circulação: lista, foto no hover e detalhe no clique ---------- */
+(function buildCirculacao() {
+  const host = document.getElementById('circList');
+  if (!host) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  host.innerHTML = CIRCULACAO.map((c, i) => `
+    <li class="circ-item">
+      <button type="button" class="circ-toggle" aria-expanded="false" aria-controls="circ-${i}" data-foto="${esc(c.foto)}">
+        <span class="circ-year">${esc(c.ano)}</span>
+        <span><span class="circ-title">${esc(c.titulo)}</span><span class="circ-meta">${esc(c.meta)}</span></span>
+        <span class="circ-plus" aria-hidden="true">+</span>
+      </button>
+      <div id="circ-${i}" class="circ-detail" hidden>
+        <img src="${esc(c.foto)}" alt="${esc(c.titulo)}" loading="lazy" />
+        <p>${esc(c.texto)}</p>
+        ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">Saiba mais ↗</a>` : ''}
+      </div>
+    </li>`).join('');
+
+  const prev = document.getElementById('circPreview');
+  const prevImg = prev.querySelector('img');
+  host.querySelectorAll('.circ-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
+    });
+    btn.addEventListener('mouseenter', () => { prevImg.src = btn.dataset.foto; prev.classList.add('is-visible'); });
+    btn.addEventListener('mousemove', e => { prev.style.transform = `translate3d(${e.clientX + 56}px, ${e.clientY - 150}px, 0)`; });
+    btn.addEventListener('mouseleave', () => prev.classList.remove('is-visible'));
+  });
+})();

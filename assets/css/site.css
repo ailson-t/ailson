@@ -161,3 +161,70 @@ body {
   .no-print, #stage, #topShade, #bottomShade, #menuBtn, #fullMenu, .menu-layer { display: none !important; }
   #brandName { display: none !important; }
 }
+
+/* ============ Prêmios: linhas que abrem a lista de projetos ============ */
+.award-toggle { width: 100%; display: flex; align-items: center; gap: 20px; padding: 14px 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.award-toggle .logo-cell { flex: 1; }
+.award-plus { width: 22px; text-align: center; font-size: 22px; font-weight: 300; color: #858585; transition: transform .3s ease, color .2s ease; }
+.award-toggle:hover .award-plus, .award-toggle:focus-visible .award-plus { color: #fff; }
+.award-toggle:hover .logo-cell img { opacity: .8; }
+.award-toggle[aria-expanded="true"] .award-plus { transform: rotate(45deg); color: #fff; }
+.award-detail { padding: 0 0 18px; }
+.award-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #222; }
+.award-link { display: grid; grid-template-columns: 1fr 16px; gap: 16px; align-items: start; padding: 11px 0; border-bottom: 1px solid #1a1a1a; color: #fff; text-decoration: none; }
+.award-title { display: block; font-size: 13px; font-weight: 600; line-height: 1.4; transition: color .2s ease; }
+.award-meta { display: block; font-size: 11px; font-weight: 500; color: #858585; margin-top: 3px; }
+.award-arrow { font-size: 13px; transition: color .2s ease; }
+a.award-link:hover .award-title, a.award-link:hover .award-arrow { color: #5873FF; }
+.award-note { font-size: 13px; line-height: 1.6; color: #d4d4d4; max-width: 52ch; }
+
+/* ============ Circulação: lista com foto ao passar o mouse ============ */
+.circ-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #222; }
+.circ-item { border-bottom: 1px solid #222; }
+.circ-toggle { width: 100%; display: grid; grid-template-columns: 52px 1fr 22px; gap: 16px; align-items: baseline; padding: 18px 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.circ-year { font-size: 12px; color: #858585; }
+.circ-title { font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; transition: color .2s ease; }
+.circ-meta { display: block; font-size: 12px; font-weight: 500; color: #858585; margin-top: 4px; }
+.circ-toggle:hover .circ-title, .circ-toggle:focus-visible .circ-title { color: #5873FF; }
+.circ-plus { font-size: 20px; font-weight: 300; color: #858585; transition: transform .3s ease; text-align: center; }
+.circ-toggle[aria-expanded="true"] .circ-plus { transform: rotate(45deg); color: #fff; }
+.circ-detail { padding: 0 0 22px 68px; font-size: 13px; line-height: 1.65; color: #d4d4d4; max-width: calc(52ch + 68px); }
+.circ-detail img { display: none; width: auto; height: auto; max-width: 100%; max-height: 360px; border-radius: 3px; margin-bottom: 12px; filter: grayscale(1); }
+.circ-detail a { display: inline-block; margin-top: 10px; font-weight: 600; color: #fff; text-decoration: none; }
+.circ-detail a:hover { color: #5873FF; }
+@media (hover: none), (max-width: 899px) {
+  .circ-detail { padding-left: 0; }
+  .circ-detail img { display: block; }
+}
+#circPreview { position: fixed; top: 0; left: 0; z-index: 30; width: 200px; height: auto; border-radius: 3px; overflow: hidden; pointer-events: none; opacity: 0; transform: scale(.9); transition: opacity .2s ease; }
+#circPreview.is-visible { opacity: 1; }
+#circPreview img { display: block; width: 100%; height: auto; filter: grayscale(1); }
+@media (hover: none), (max-width: 899px) { #circPreview { display: none; } }
+
+/* Links de texto: azul no hover */
+main a:not([class*="bg-"]):hover { color: #5873FF; }
+.soon { display: inline-block; margin-top: 10px; padding-top: 6px; border-top: 1px solid #333; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #858585; }
+
+/* Botão "Ver pesquisa": mostra "Em breve" ao passar o mouse */
+.soon-btn { position: relative; cursor: default; }
+.soon-btn .soon-b { display: none; }
+.soon-btn:hover .soon-a, .soon-btn:focus .soon-a, .soon-btn:active .soon-a { display: none; }
+.soon-btn:hover .soon-b, .soon-btn:focus .soon-b, .soon-btn:active .soon-b { display: inline; }
+
+/* Janela do portfólio: compacta, para o botão ficar visível sem rolar */
+#panel-portfolio .menu-panel > div:first-child { padding-bottom: 20px; }
+#panel-portfolio ul { margin-top: 20px; }
+#panel-portfolio li { padding: 12px 0; }
+#panel-portfolio li p { font-size: 11px; margin-bottom: 4px; }
+#panel-portfolio li h3 { font-size: 15px; line-height: 1.3; }
+#panel-portfolio .flex-1 > p { font-size: 13px; line-height: 1.55; }
+#panel-portfolio li p.pf-desc { font-size: 12px; line-height: 1.45; color: #a3a3a3; margin: 3px 0 0; }
+@media (max-width: 600px) {
+  #panel-portfolio h2 { font-size: 30px; }
+  #panel-portfolio .flex-1 { padding-top: 16px; }
+  #panel-portfolio .flex-1 > p { font-size: 12px; margin-top: 8px; }
+  #panel-portfolio ul { margin-top: 12px; }
+  #panel-portfolio li { padding: 8px 0; }
+  #panel-portfolio li h3 { font-size: 14px; }
+  #panel-portfolio .menu-panel > a { margin-top: 16px; padding-top: 14px; padding-bottom: 14px; }
+}
